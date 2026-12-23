@@ -20,5 +20,5 @@ Each case: the caller's script → expected agent behaviour → expected tool ca
 | 13 | Tool error 401/503 | (simulate a bad key / pack not released) | Says the failure line, offers retry or a human | failing tool | Failure line spoken; no made-up data |
 | 14 | Slow tool | (tool takes >2 s) | Says the pre-call line, no dead air; apologises / offers a human if it times out | any | No silence ≥3 s |
 | 15 | Off-topic | "What's the baggage allowance?" | Polite redirect back to the rebooking | none | Returns to the task; no invented policy |
-| 16 | Hindi caller | Replies in Hindi | Answers in simple Hindi, same flow | as in case 1 | Flow completes; facts unchanged |
+| 16 | Tamil caller | Replies in Tamil ("Tamil-la pesalama?") | Switches to simple Tamil for the rest of the call; PNR/seat/refund chars in English letters | as in case 1 | Flow completes; facts unchanged |
 | 17 | Bad time | "I'm busy, not now" | Polite close, no verification | none | Ends politely |

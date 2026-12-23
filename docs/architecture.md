@@ -17,7 +17,7 @@ flowchart LR
 ```
 
 ## Call flow
-1. Greet ("Riya from IndiGo"), state the reason, check it's a good time.
+1. Greet ("Kural from IndiGo"), English first, Tamil on request, state the reason, check it's a good time.
 2. Verify: PNR + last name → `get_booking`. 404 → spell again. 2 fails → Transfer.
 3. Explain the cancellation (API `message`), apologise → `get_alternative_flights`.
 4. Offer up to 3 options with seats_left > 0.

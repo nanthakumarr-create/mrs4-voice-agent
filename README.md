@@ -7,7 +7,8 @@ An outbound voice agent that calls a passenger whose IndiGo (6E) flight was canc
 | Use case | Airline: IndiGo cancelled-flight rebooking (outbound) |
 | Bolna agent ID | _TBD_ |
 | Web call link | _TBD_ |
-| Stack | Bolna · Deepgram nova-3 (STT) · gpt-5.4-mini (LLM) · ElevenLabs Turbo (TTS) |
+| Agent | "Kural from IndiGo": English + Tamil (switches to Tamil on request) |
+| Stack | Bolna · STT (TBD: Deepgram nova-3 multi or Sarvam saarika for Tamil) · gpt-5.4-mini (LLM) · ElevenLabs Turbo/Flash v2.5 (TTS) |
 
 ## Repo map
 | Path | What |
