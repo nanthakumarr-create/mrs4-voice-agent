@@ -10,7 +10,7 @@
   "placeholders": {
     "agent_id": "701a0a84-359a-4ad4-aac9-cce73869ba82",
     "call_link": "mrs4-voice-agent.vercel.app",
-    "recording": "Recorded live call: Gupta asks for the full flight → re-offer → \"yes\" → rebooked (Bolna Call History 214c207f)",
+    "recording": "Recorded live call (docs/demo_call.mp4): Das is verified, hears 2 options, says a clear yes and is rebooked",
     "pass_rate": "7",
     "tests_run": "9",
     "median_latency": "462 ms",
@@ -158,7 +158,7 @@
         "PNR S B 8 M 4 Q · Gupta → first option full",
         "PNR S B 3 D 6 W · Das → refund"
       ],
-      "recording_caption": "Full-flight edge case: verify → only 6E 225 offered → asks for the full 6E 223 → \"no seats left\" → clear yes → 6E 225, 25 Dec, 3:30 PM, seat 17F read back."
+      "recording_caption": "Recorded live call (66 s, click to play): Das verified → 2 options → \"Shall I book it?\" → clear yes → 6E 612, 25 Dec, 7:30 AM, seat 12C read back."
     },
     {
       "type": "flow",

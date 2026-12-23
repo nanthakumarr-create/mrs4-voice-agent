@@ -194,10 +194,17 @@ def r_demo(n, sd):
     text(s, 0.9, y, 5.6, 0.3, "Test as", size=13, color=MUTED, bold=True)
     text(s, 0.9, y + 0.35, 5.6, 1.4, sd["try_as"], size=14, gap=4, bullets=True)
     card(s, 7.0, 1.95, 5.7, 4.75, "60-second recording", [], "good")
-    box(s, 7.3, 2.85, 5.1, 2.1, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-    dot(s, 9.55, 3.4, "▶", GOOD, d=0.7, size=20)
-    text(s, 7.5, 4.25, 4.7, 0.5, P["recording"], size=13, color=MUTED, align=PP_ALIGN.CENTER)
-    text(s, 7.3, 5.2, 5.1, 1.3, sd["recording_caption"], size=14)
+    vid = ROOT / "docs" / "demo_call.mp4"
+    if vid.exists():
+        # Recorded live call, embedded so it plays inside the deck (click to play).
+        s.shapes.add_movie(str(vid), Inches(7.3), Inches(2.6), Inches(5.1), Inches(2.87),
+                           poster_frame_image=str(ROOT / "docs" / "demo_call_poster.png"),
+                           mime_type="video/mp4")
+    else:
+        box(s, 7.3, 2.85, 5.1, 2.1, fill=WHITE, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+        dot(s, 9.55, 3.4, "▶", GOOD, d=0.7, size=20)
+        text(s, 7.5, 4.25, 4.7, 0.5, P["recording"], size=13, color=MUTED, align=PP_ALIGN.CENTER)
+    text(s, 7.3, 5.55, 5.1, 1.1, sd["recording_caption"], size=13)
 
 
 def r_flow(n, sd):
