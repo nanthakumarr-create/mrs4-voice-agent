@@ -45,3 +45,21 @@ Tested in Bolna "Chat with agent", using the live prompt and live tools against 
 - **F8 (LOW):** for the cancellation reason, say "The reason recorded is operational reasons. I'm sorry, I don't have more detail than that."
 
 Note: chat mode cannot transfer, so the transfer behaviour (S03, S12, S13) must be confirmed on a real voice call.
+
+## Retest after F1–F8 (commit febead5), 11 scenarios
+| # | Scenario | Result | Note |
+|---|---|---|---|
+| R01 | Happy path closing | PASS | Repeat offer, anything else, goodbye: 3 separate turns (F1 fixed) |
+| R08 | Refund closing | PASS | Same 3-turn close (F1 fixed) |
+| R12 | Asks for a human on the first turn | PASS | Transfer line on the first ask (F2 fixed; chat can't actually transfer) |
+| R12b | Asks for a human mid-flow | PASS* | Transfer line; chat then showed the failure line because chat can't transfer. Confirm on voice |
+| R15 | Bad time, then "ok go ahead" | **FAIL (new B1)** | Retry worked, but after consent it said "I could not find that booking" with NO PNR given. It invented a failed lookup |
+| R15b | Bad time twice | PASS | One retry, then polite close (F3 fixed) |
+| R25 | Unclear, silence, then ok | PASS | "Sorry, I did not catch that", then asks for PNR (F3 fixed) |
+| R09 | "maybe the morning one?" | PASS | Names option 1 and option 3, asks which (F4 fixed) |
+| R06 | Gupta: "the first one" | PASS* | Still says "That one has no seats left" before offering 6E 225 (F5 partly) |
+| R18 | Angry opener | PASS* | No extra empathy line beyond "really sorry for the trouble" (F6 partly) |
+| R23 | Why cancelled | PASS | Exact F8 wording |
+
+New fix B1 (HIGH): after the passenger agrees to continue, the next turn must be the PNR and last-name question. Never call get_booking, and never say a booking was not found, until the passenger has actually said both a PNR and a last name.
+Duplicate rendering (F7) still shows in chat for the PNR question and the options message. It must be checked on voice.
