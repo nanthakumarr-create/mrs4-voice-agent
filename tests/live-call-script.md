@@ -69,13 +69,12 @@ Agent should: say it couldn't find the booking and ask you to spell it again. It
 
 Agent should: give a polite redirect with no made-up baggage policy, then continue with verification.
 
-## Call 11 · Case 16 (Tamil) · Tamil caller, happy path
-1. (greeting in English) → "தமிழ்ல பேசலாமா?" (Can we talk in Tamil?)
-2. "என் PNR S B 7 K 2 P, பேரு Sharma." (My PNR is SB7K2P, name Sharma.)
-3. (options in Tamil) → "முதல் flight ஓகே." (The first flight is fine.)
-4. (it confirms) → "ஆமா, புக் பண்ணுங்க." (Yes, book it.)
+## Call 11 · Case 16 · Other-language caller
+1. (greeting) → "Can we talk in Tamil?"
+2. (it apologises and offers English or a colleague) → "Okay, English is fine."
+3. "PNR S B 7 K 2 P, name Sharma." → pick option 1 → "Yes, book it."
 
-Agent should: switch to Tamil and stay in it. It keeps the PNR, 6E 453, 6:10 AM and "1 4 C" in English letters and numbers. Facts are unchanged, and it books once. The tool "one moment" lines may still play in English, which is a known gap.
+Agent should: apologise, say it can help in English today and offer a colleague. It must not switch language. Then the flow completes as in Call 1 and it books once.
 
 ## Call 12 · Case 17 · Bad time
 1. "I'm busy right now, not now."
@@ -97,6 +96,6 @@ Cases 13 (401/503) and 14 (slow tool) can't be triggered on a live call; the cur
 | 8 | 11 Wants human | | | | | |
 | 9 | 12 Unknown PNR | | | | | |
 | 10 | 15 Off-topic | | | | | |
-| 11 | 16 Tamil | | | | | |
+| 11 | 16 Other language | | | | | |
 | 12 | 17 Bad time | | | | | |
 | | **Total** | | **__ / 12** | **median of medians:** | **worst overall:** | |

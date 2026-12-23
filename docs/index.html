@@ -35,7 +35,7 @@
 <main class="wrap">
   <div class="kicker">MRS #4 · Voice AI on Bolna</div>
   <h1>Call Kural, IndiGo's rebooking voice agent</h1>
-  <p class="lead">Kural calls a passenger whose IndiGo (6E) flight was cancelled, verifies the booking, offers up to 3 new flights, then rebooks one <b>or</b> raises a refund. It speaks English and switches to Tamil on request.</p>
+  <p class="lead">Kural calls a passenger whose IndiGo (6E) flight was cancelled, verifies the booking, offers up to 3 new flights, then rebooks one <b>or</b> raises a refund. It speaks clear Indian English and hands off to a human if needed.</p>
 
   <div class="cta"><b>Start the call:</b> click the <b>"Talk to Kural"</b> button at the bottom right and allow the microphone. Headphones help.</div>
 
@@ -46,7 +46,7 @@
         <li>Kural greets you and asks if it's a good time. Say yes.</li>
         <li>Give a PNR and last name from the table. Spell the PNR, e.g. "S B 7 K 2 P".</li>
         <li>Pick an option and say a clear "yes", or decline all to get a refund.</li>
-        <li>Try an edge case: wrong last name, "let me talk to a person", or "Tamil-la pesalama?"</li>
+        <li>Try an edge case: wrong last name, "let me talk to a person", or "are you a robot?"</li>
       </ol>
     </section>
     <section class="card scroll">
@@ -63,7 +63,7 @@
 
   <p class="meta">
     Bolna agent ID: <code>701a0a84-359a-4ad4-aac9-cce73869ba82</code><br>
-    Stack: Bolna · Deepgram nova-3 / Soniox (Tamil) STT · gpt-5.4-mini · ElevenLabs Turbo v2.5 / Cartesia Sonic-3 (Tamil) TTS<br>
+    Stack: Bolna · Deepgram nova-3 STT · gpt-5.4-mini · ElevenLabs Turbo v2.5 (Meera) TTS<br>
     Code, prompt, tool JSON and test log: <a href="https://github.com/nanthakumarr-create/mrs4-voice-agent">github.com/nanthakumarr-create/mrs4-voice-agent</a><br>
     The sandbox resets per seed record; a rebook or refund changes that booking's state. Calls are capped at 5 minutes.
   </p>
@@ -75,7 +75,7 @@
   public-key="pk_5da0f67024eaa1d52317242f099af966"
   variant="pill"
   heading="Talk to Kural"
-  subheading="IndiGo rebooking · English / தமிழ்">
+  subheading="IndiGo rebooking · English">
 </bolna-widget>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
 </body>
