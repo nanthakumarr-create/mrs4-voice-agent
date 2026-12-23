@@ -8,7 +8,7 @@ An outbound voice agent that calls a passenger whose IndiGo (6E) flight was canc
 | Bolna agent ID | 701a0a84-359a-4ad4-aac9-cce73869ba82 |
 | Web call link | https://nanthakumarr-create.github.io/mrs4-voice-agent/ |
 | Agent | "Kural from IndiGo": English + Tamil (switches to Tamil on request) |
-| Stack | Bolna · EN: Deepgram nova-3 + ElevenLabs Turbo v2.5 · TA: Soniox v5 + Cartesia Sonic-3 · LLM gpt-5.4-mini · \$0.06/min |
+| Stack | Bolna · EN: Deepgram nova-3 + ElevenLabs Turbo v2.5 · TA: Soniox v5 + Cartesia Sonic-3 · LLM gpt-5.4-mini · $0.06/min |
 
 ## Repo map
 | Path | What |
