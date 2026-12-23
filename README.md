@@ -26,7 +26,7 @@ An outbound voice agent that calls a passenger whose IndiGo (6E) flight was canc
 | **Tool calls after a clear yes** (20) | `rebook_flight` / `refund_booking` only after a confirm question + clear yes (prompt rule + tool descriptions); voice calls 1, 7, 9; never both; 409 full → re-offer `available` |
 | **Conversation and edge cases** (15) | Verify first, wrong name / unknown PNR (404 → spell again → transfer), full flight hidden, change of mind, vague answer, wants both, wants a human, off-topic, bad time, other language: `tests/eval_set.md` + logs |
 | **Latency and errors** (10) | Filler `pre_call_message` on every tool, failure line + human offer on any non-2xx, voice turn latency median 462 ms / worst 621 ms |
-| **Pitch** (20) | `docs/pitch_deck.pptx` (11 slides: problem, why now, live demo, call flow, stack, proof, business case, risks, pilot) |
+| **Pitch** (20) | [Google Slides](https://docs.google.com/presentation/d/1ijxMu9Ovuz0RnLWmXDGs6IJNOkIIeRUlu4Zz-1aL734/edit?usp=drivesdk) · `docs/pitch_deck.pptx` (11 slides: problem, why now, live demo, call flow, stack, proof, business case, risks, pilot) |
 | **Proof, risks, pilot** (10) | Slide 7 proof (voice + API), slide 9 top 3 risks + guardrails, slide 10 4-week pilot with go/no-go metric |
 
 ## Repo map
