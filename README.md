@@ -26,7 +26,7 @@ An outbound voice agent that calls a passenger whose IndiGo (6E) flight was canc
 | **Tool calls after a clear yes** (20) | `rebook_flight` / `refund_booking` only after a confirm question + clear yes (prompt rule + tool descriptions); voice calls 1, 7, 9; never both; 409 full → re-offer `available` |
 | **Conversation and edge cases** (15) | Verify first, wrong name / unknown PNR (404 → spell again → transfer), full flight hidden, change of mind, vague answer, wants both, wants a human, off-topic, bad time, other language: `tests/eval_set.md` + logs |
 | **Latency and errors** (10) | Filler `pre_call_message` on every tool, failure line + human offer on any non-2xx, voice turn latency median 462 ms / worst 621 ms |
-| **Pitch** (20) | [Google Slides](https://docs.google.com/presentation/d/1ijxMu9Ovuz0RnLWmXDGs6IJNOkIIeRUlu4Zz-1aL734/edit?usp=drivesdk) · `docs/pitch_deck.pptx` (11 slides: problem, why now, live demo, call flow, stack, proof, business case, risks, pilot) |
+| **Pitch** (20) | **[`docs/pitch_deck.pptx`](docs/pitch_deck.pptx)** (main deck, with the recorded live call embedded on slide 4; also [`docs/demo_call.mp4`](docs/demo_call.mp4)) · [Google Slides copy](https://docs.google.com/presentation/d/1ijxMu9Ovuz0RnLWmXDGs6IJNOkIIeRUlu4Zz-1aL734/edit?usp=drivesdk) (11 slides: problem, why now, live demo, call flow, stack, proof, business case, risks, pilot) |
 | **Proof, risks, pilot** (10) | Slide 7 proof (voice + API), slide 9 top 3 risks + guardrails, slide 10 4-week pilot with go/no-go metric |
 
 ## Repo map
@@ -43,7 +43,8 @@ An outbound voice agent that calls a passenger whose IndiGo (6E) flight was canc
 | `tests/api-run-log.md` | 17 API tests against the sandbox |
 | `tests/slide7-proof.md` | Numbers behind the proof slide |
 | `tests/live-call-script.md` | Script used for the voice test calls |
-| `docs/pitch_deck.pptx` | Pitch deck (built from `docs/deck_data.json` by `scripts/build_deck.py`) |
+| `docs/pitch_deck.pptx` | Pitch deck with the recorded live demo call on slide 4 (built from `docs/deck_data.json` by `scripts/build_deck.py`) |
+| `docs/demo_call.mp4` | 66 s recorded live call: Das verified → clear yes → rebooked to 6E 612, seat 12C |
 | `docs/history/` | Build history (also at the call link `/history/`) |
 
 ## Tools

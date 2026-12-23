@@ -142,7 +142,7 @@
           "title": "Fast and cheap enough",
           "tone": "bad",
           "body": [
-            "Streaming STT + small LLM + Turbo TTS: about 1–1.5 s per turn; filler lines cover tool calls.",
+            "Streaming STT + small LLM + Turbo TTS: measured 0.46 s median per turn on live calls; filler lines cover tool calls.",
             "≈ ₹7 a minute on Bolna, so a 3-minute call costs ≈ ₹21 against ~₹100 for a human (estimate)."
           ]
         }
