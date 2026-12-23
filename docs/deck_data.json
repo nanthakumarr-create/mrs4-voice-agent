@@ -5,12 +5,12 @@
     "client": "IndiGo (6E)",
     "footer": "Kural · IndiGo cancelled-flight rebooking voice agent · MRS #4",
     "author": "Nanthakumar R · PGP Cohort IV, Mesa School of Business",
-    "section": "Section A (Beta classroom) · Roll no: FILL"
+    "section": "Section A (Beta classroom)"
   },
   "placeholders": {
     "agent_id": "701a0a84-359a-4ad4-aac9-cce73869ba82",
     "call_link": "nanthakumarr-create.github.io/mrs4-voice-agent",
-    "recording": "FILL: link to the 60-second recording",
+    "recording": "Recording added after the live test calls",
     "pass_rate": "17",
     "tests_run": "17",
     "median_latency": "301 ms",
