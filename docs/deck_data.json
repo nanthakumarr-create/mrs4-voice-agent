@@ -9,20 +9,20 @@
   },
   "placeholders": {
     "agent_id": "701a0a84-359a-4ad4-aac9-cce73869ba82",
-    "call_link": "FILL: Bolna web-call link",
+    "call_link": "nanthakumarr-create.github.io/mrs4-voice-agent",
     "recording": "FILL: link to the 60-second recording",
-    "pass_rate": "FILL",
-    "tests_run": "FILL",
-    "median_latency": "FILL s",
-    "worst_latency": "FILL s",
-    "proof_note": "Numbers come from tests/test_log.md (Bolna Call History, live test window 23 Dec 2026)."
+    "pass_rate": "17",
+    "tests_run": "17",
+    "median_latency": "301 ms",
+    "worst_latency": "573 ms",
+    "proof_note": "API-level results (curl vs Mesa sandbox, 23 Dec 2026). Voice-call pass rate and end-to-end turn latency from Bolna Call History are added after the live tests."
   },
   "stack": {
-    "stt": "Deepgram nova-3",
+    "stt": "EN Deepgram nova-3 · TA Soniox v5",
     "llm": "gpt-5.4-mini",
-    "tts": "ElevenLabs Turbo v2.5",
+    "tts": "EN ElevenLabs Turbo v2.5 · TA Cartesia Sonic-3",
     "languages": "English + Tamil",
-    "bolna_rate": "$0.06/min flat + $0.02/min platform"
+    "bolna_rate": "$0.06/min"
   },
   "economics": {
     "_note": "Inputs for slide 8. 'src' says where each number comes from.",
@@ -214,7 +214,7 @@
       "guardrails": [
         "Every fact is read from the API 'message'.",
         "Write tools gated in the prompt AND the tool descriptions.",
-        "Filler line on each tool; failure line + human offer on any error."
+        "Public call page uses a domain-locked widget key with spend caps."
       ]
     },
     {
