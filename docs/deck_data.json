@@ -10,12 +10,12 @@
   "placeholders": {
     "agent_id": "701a0a84-359a-4ad4-aac9-cce73869ba82",
     "call_link": "mrs4-voice-agent.vercel.app",
-    "recording": "Recording added after the live test calls",
-    "pass_rate": "17",
-    "tests_run": "17",
-    "median_latency": "301 ms",
-    "worst_latency": "573 ms",
-    "proof_note": "API-level results (curl vs Mesa sandbox, 23 Dec 2026). Voice-call pass rate and end-to-end turn latency from Bolna Call History are added after the live tests."
+    "recording": "Recorded live call: Gupta asks for the full flight → re-offer → \"yes\" → rebooked (Bolna Call History 214c207f)",
+    "pass_rate": "7",
+    "tests_run": "9",
+    "median_latency": "462 ms",
+    "worst_latency": "621 ms",
+    "proof_note": "9 live voice calls on Bolna, 23 Dec 2026 (76 turns; latency = LLM first token + TTS first audio). 0 wrong bookings, 0 double actions. 2 fails: options sentence cut once (passed on retest), STT misheard a spelled PNR (fix: keyword boost + read-back). API layer: 17/17 pass, median 301 ms. Text tests: 41 runs."
   },
   "stack": {
     "stt": "Deepgram nova-3 (English, keyword boost)",
@@ -48,7 +48,7 @@
     },
     "ai_minutes_per_call": {
       "value": 3,
-      "src": "estimate from test calls"
+      "src": "measured: 9 test calls averaged 1.5 min; 3 min allows for longer real calls"
     },
     "ai_cost_per_min": {
       "value": 7,
@@ -158,7 +158,7 @@
         "PNR S B 8 M 4 Q · Gupta → first option full",
         "PNR S B 3 D 6 W · Das → refund"
       ],
-      "recording_caption": "Happy path: verify → 3 options → \"yes, option 1\" → 6E 453, 25 Dec, 6:10 AM, seat 14C read back."
+      "recording_caption": "Full-flight edge case: verify → only 6E 225 offered → asks for the full 6E 223 → \"no seats left\" → clear yes → 6E 225, 25 Dec, 3:30 PM, seat 17F read back."
     },
     {
       "type": "flow",
@@ -220,7 +220,7 @@
     {
       "type": "proof",
       "kicker": "Proof",
-      "title": "Tested against every seed record and failure mode",
+      "title": "Tested live on voice, plus every seed record and failure mode",
       "eval_count": "17",
       "covers": [
         "Happy rebook · wrong last name · 2 failed verifies → transfer · PNR spoken with spaces · full flight hidden · asks for the full flight",

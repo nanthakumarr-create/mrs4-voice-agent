@@ -14,12 +14,14 @@
 |---|---|---|
 | Sandbox API round trip, median | 301 ms | 17 API-level runs, [tests/api-run-log.md](../tests/api-run-log.md) |
 | Sandbox API round trip, worst | 573 ms | same |
-| Voice turn latency, median / worst | see [test log](../tests/test_log.md) | Bolna Call History, live calls |
+| Voice turn latency, median | **462 ms** | 9 live voice calls, 76 turns, Bolna `latency_data` ([test log](../tests/test_log.md)) |
+| Voice turn latency, worst | **621 ms** (p90 534 ms) | same |
+| Voice calls passed | **7 / 9**, 0 wrong bookings | [test log](../tests/test_log.md) |
 
 Design choices for speed: streaming STT with 200 ms endpointing, a small LLM capped at 250 tokens, Turbo TTS, and a filler line before every tool call so the passenger never hears silence.
 
 ## Cost per call
-- Bolna rate: **$0.06/min, about ₹5–7/min**
+- Bolna rate: **$0.06/min, about ₹5–7/min** (measured on the 9 test calls: $0.066/min)
 - A typical call is about 3 min, so it costs **about ₹21**
 - A human agent handles the same call for about ₹100 (estimate based on vendor benchmarks of ₹60–130 per contact)
 

@@ -240,9 +240,9 @@ def r_pipeline(n, sd):
 def r_proof(n, sd):
     s = frame(n, sd)
     pr = P["pass_rate"] if P["tests_run"].startswith("FILL") else f"{P['pass_rate']}/{P['tests_run']}"
-    stat(s, 0.6, 1.85, 2.85, pr, "API-level tests passed (tests/slide7-proof.md)", "good")
-    stat(s, 3.68, 1.85, 2.85, P["median_latency"], "median API round trip (sandbox)")
-    stat(s, 6.76, 1.85, 2.85, P["worst_latency"], "worst API round trip", "bad")
+    stat(s, 0.6, 1.85, 2.85, pr, "live voice calls passed (tests/test_log.md)", "good")
+    stat(s, 3.68, 1.85, 2.85, P["median_latency"], "median voice turn latency (76 turns)")
+    stat(s, 6.76, 1.85, 2.85, P["worst_latency"], "worst voice turn latency", "bad")
     stat(s, 9.84, 1.85, 2.85, sd["eval_count"], "scenarios in the eval set")
     body = sd["covers"] + [(P["proof_note"], {"color": MUTED, "nobullet": True, "gap": 12, "size": 12})]
     card(s, 0.6, 3.85, 12.1, 2.85, "What the eval set covers", body)

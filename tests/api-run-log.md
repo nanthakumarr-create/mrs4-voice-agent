@@ -1,6 +1,6 @@
 # API run log (sandbox, curl)
 
-Run: 23 Dec 2026, around 10:45 AM IST, by the testing session. Base URL and key from `.env` (key never logged).
+Run: 23 Dec 2026, around 10:45 AM IST, during build testing. Base URL and key from `.env` (key never logged).
 Latency = curl `time_total` per call (network round trip from this PC, not Bolna voice-turn latency).
 
 ## Results
