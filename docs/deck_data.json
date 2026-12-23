@@ -1,0 +1,320 @@
+{
+  "_readme": "All deck content lives here so it can be ported to another format. Build: python scripts/build_deck.py -> docs/pitch_deck.pptx. Fields marked FILL are placeholders for teammates. Money numbers on slide 8 are computed from 'economics' by the build script, so change inputs there, not the text.",
+  "meta": {
+    "product": "Kural",
+    "client": "IndiGo (6E)",
+    "footer": "Kural · IndiGo cancelled-flight rebooking voice agent · MRS #4",
+    "author": "Nanthakumar R · PGP Cohort IV, Mesa School of Business",
+    "section": "Section A (Beta classroom) · Roll no: FILL"
+  },
+  "placeholders": {
+    "agent_id": "FILL: Bolna agent ID",
+    "call_link": "FILL: Bolna web-call link",
+    "recording": "FILL: link to the 60-second recording",
+    "pass_rate": "FILL",
+    "tests_run": "FILL",
+    "median_latency": "FILL s",
+    "worst_latency": "FILL s",
+    "proof_note": "Numbers come from tests/test_log.md (Bolna Call History, live test window 23 Dec 2026)."
+  },
+  "stack": {
+    "stt": "Deepgram nova-3",
+    "llm": "gpt-5.4-mini",
+    "tts": "ElevenLabs Turbo v2.5",
+    "languages": "English + Tamil",
+    "bolna_rate": "$0.06/min flat + $0.02/min platform"
+  },
+  "economics": {
+    "_note": "Inputs for slide 8. 'src' says where each number comes from.",
+    "cancellations_per_month": {
+      "value": 951,
+      "src": "DGCA: IndiGo, Nov 2025 (59,438 flights operated)"
+    },
+    "pax_per_cancelled_flight": {
+      "value": 172,
+      "src": "Lok Sabha reply: 5,689 cancellations hit ~9.8 lakh passengers in Dec 2025"
+    },
+    "pax_per_booking": {
+      "value": 1.6,
+      "src": "estimate: one call per PNR"
+    },
+    "human_cost_per_call": {
+      "value": 100,
+      "src": "estimate: vendor benchmarks put a human voice contact in India at ₹60–130"
+    },
+    "human_minutes_per_call": {
+      "value": 6,
+      "src": "estimate"
+    },
+    "ai_minutes_per_call": {
+      "value": 3,
+      "src": "estimate from test calls"
+    },
+    "ai_cost_per_min": {
+      "value": 7,
+      "src": "Bolna $0.06 + $0.02 platform ≈ ₹6.8, plus telephony; estimate ₹7"
+    },
+    "transfer_rate": {
+      "value": 0.2,
+      "src": "estimate: 1 in 5 calls handed to a human"
+    },
+    "setup_cost": {
+      "value": 2500000,
+      "src": "estimate: PSS/inventory integration, telephony, QA"
+    },
+    "peak_pax": {
+      "value": 982000,
+      "src": "Lok Sabha reply, Dec 2025"
+    }
+  },
+  "slides": [
+    {
+      "type": "title",
+      "kicker": "MRS #4 · Voice AI on Bolna",
+      "title": "Kural: calls every passenger on a cancelled IndiGo flight and rebooks or refunds them in about 3 minutes",
+      "subtitle": "Client: IndiGo (6E) · Outbound call after a cancellation · English + Tamil"
+    },
+    {
+      "type": "stats_cards",
+      "kicker": "The problem",
+      "title": "One cancellation means ~170 passengers who all need a call in the same hour",
+      "stats": [
+        {
+          "big": "951",
+          "label": "IndiGo cancellations in a normal month (Nov 2025, DGCA)"
+        },
+        {
+          "big": "~172",
+          "label": "passengers per cancelled flight (Dec 2025: 9.8 lakh pax ÷ 5,689 flights)"
+        },
+        {
+          "big": "~1.6 lakh",
+          "label": "passengers to call every month (951 × 172)"
+        },
+        {
+          "big": "₹60–130",
+          "label": "per human voice call (vendor benchmarks; estimate)",
+          "tone": "bad"
+        }
+      ],
+      "cards": [
+        {
+          "title": "Who calls, and why it hurts",
+          "body": [
+            "The airline has to reach each passenger, explain, offer new flights, then rebook or refund.",
+            "All ~170 need it at once, so queues build, passengers rebook on rivals, and complaints rise."
+          ]
+        },
+        {
+          "title": "DGCA rules raise the stakes",
+          "tone": "bad",
+          "body": [
+            "CAR Sec 3, Series M, Part IV: on a cancellation the airline must offer an alternate flight or a full refund.",
+            "Notice under 24 h adds ₹5,000–10,000 compensation by block time (capped at fare + fuel), unless extraordinary circumstances."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards3",
+      "kicker": "Why voice AI now",
+      "title": "Dec 2025 showed human call desks can't scale: voice AI can",
+      "cards": [
+        {
+          "icon": "1",
+          "title": "Burst capacity",
+          "tone": "good",
+          "body": [
+            "Dec 2025: 5,689 IndiGo cancellations and 9.8 lakh passengers hit in one month (Lok Sabha).",
+            "Kural runs hundreds of calls in parallel: a full flight is called in minutes, not hours."
+          ]
+        },
+        {
+          "icon": "2",
+          "title": "Speaks the passenger's language",
+          "body": [
+            "English and Tamil in one agent, for Chennai and South India routes.",
+            "Regional-language callers get the same answer as English ones, with no extra staffing."
+          ]
+        },
+        {
+          "icon": "3",
+          "title": "Fast and cheap enough",
+          "tone": "bad",
+          "body": [
+            "Streaming STT + small LLM + Turbo TTS: about 1–1.5 s per turn; filler lines cover tool calls.",
+            "≈ ₹7 a minute on Bolna, so a 3-minute call costs ≈ ₹21 against ~₹100 for a human (estimate)."
+          ]
+        }
+      ],
+      "footnote": "Sources: Lok Sabha reply (Feb 2026); Bolna pricing page; vendor call-centre benchmarks (estimate). Details in the appendix."
+    },
+    {
+      "type": "demo",
+      "kicker": "Live demo",
+      "title": "Call Kural yourself",
+      "try_as": [
+        "PNR S B 7 K 2 P · Sharma → rebook",
+        "PNR S B 8 M 4 Q · Gupta → first option full",
+        "PNR S B 3 D 6 W · Das → refund"
+      ],
+      "recording_caption": "Happy path: verify → 3 options → \"yes, option 1\" → 6E 453, 25 Dec, 6:10 AM, seat 14C read back."
+    },
+    {
+      "type": "flow",
+      "kicker": "Call flow",
+      "title": "Happy path, plus the three edge cases that break naive agents",
+      "steps": [
+        "Greet: IndiGo + reason",
+        "Verify PNR + last name",
+        "Explain the cancellation",
+        "Offer ≤ 3 open flights",
+        "Clear yes → rebook",
+        "Read back flight, time, seat"
+      ],
+      "highlight": 4,
+      "cards": [
+        {
+          "title": "Verify fails",
+          "tone": "bad",
+          "body": [
+            "404 → \"please spell your PNR and last name\".",
+            "Second fail → Transfer Call. Nothing shared before success."
+          ]
+        },
+        {
+          "title": "Option full (409)",
+          "tone": "bad",
+          "body": [
+            "Full flights are never offered.",
+            "If one fills mid-call: say so, re-offer what's available, get a new yes."
+          ]
+        },
+        {
+          "title": "Declines everything",
+          "tone": "bad",
+          "body": [
+            "Refund offered only after every option is declined.",
+            "Yes → refund; amount and refund ID read one character at a time. Never both."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "pipeline",
+      "kicker": "Under the hood",
+      "title": "Bolna pipeline + 4 tools on the Mesa airline API",
+      "tools": [
+        "get_booking: GET /bookings (verify PNR + last name)",
+        "get_alternative_flights: GET /alternatives (seats_left > 0)",
+        "rebook_flight: POST /rebook (only after a clear yes)",
+        "refund_booking: POST /refund (only if all declined + yes)",
+        "Transfer Call (built-in): human request, 2 failed verifies, 2 tool errors"
+      ],
+      "guardrails": [
+        "Every fact is read from the API 'message'.",
+        "Write tools gated in the prompt AND the tool descriptions.",
+        "Filler line on each tool; failure line + human offer on any error."
+      ]
+    },
+    {
+      "type": "proof",
+      "kicker": "Proof",
+      "title": "Tested against every seed record and failure mode",
+      "eval_count": "17",
+      "covers": [
+        "Happy rebook · wrong last name · 2 failed verifies → transfer · PNR spoken with spaces · full flight hidden · asks for the full flight",
+        "Declines all → refund · vague \"maybe the morning one\" · changes mind · \"rebook AND refund\" · wants a human · unknown PNR · API 401/503 · slow tool · off-topic · Tamil · bad time"
+      ]
+    },
+    {
+      "type": "business",
+      "kicker": "Business case",
+      "title": "≈ {saving_month} a month saved, and every passenger called within the hour",
+      "buyer": "Buyer: Head of Customer Service, with Ops Control as co-owner."
+    },
+    {
+      "type": "cards3",
+      "kicker": "Top 3 risks",
+      "title": "What could go wrong, and the guardrail for each",
+      "cards": [
+        {
+          "icon": "1",
+          "title": "Wrong booking change",
+          "tone": "bad",
+          "body": [
+            "Risk: rebooking on a vague \"yes\", or doing both rebook and refund.",
+            "Guardrail: clear-yes rule, read-back before and after, rebook and refund mutually exclusive, every call logged."
+          ]
+        },
+        {
+          "icon": "2",
+          "title": "Invented answers",
+          "tone": "bad",
+          "body": [
+            "Risk: the LLM makes up a seat, fare or policy.",
+            "Guardrail: facts only from API messages, low temperature, off-topic redirect, transfer when unsure."
+          ]
+        },
+        {
+          "icon": "3",
+          "title": "Outage, latency or mishearing",
+          "tone": "bad",
+          "body": [
+            "Risk: STT/LLM/API slow or down; Tamil names or PNRs misheard.",
+            "Guardrail: filler lines, PNR spelled back, failure line + human offer, transfer after 2 errors."
+          ]
+        }
+      ],
+      "footnote": "Every call is logged in Bolna Call History (transcript, tool calls, latency), so any booking change can be audited and reversed."
+    },
+    {
+      "type": "pilot",
+      "kicker": "4-week pilot",
+      "title": "Start on one hub, measure, then decide",
+      "weeks": [
+        {
+          "w": "Week 1",
+          "d": "Connect PNR + inventory APIs read-only; shadow mode on Chennai (MAA) cancellations"
+        },
+        {
+          "w": "Week 2",
+          "d": "Live on 10% of MAA cancellations, English + Tamil"
+        },
+        {
+          "w": "Week 3",
+          "d": "Scale to 50%; tune the prompt from failed and transferred calls"
+        },
+        {
+          "w": "Week 4",
+          "d": "100% of MAA; go/no-go review with Customer Service + Ops Control"
+        }
+      ],
+      "go": [
+        "GO if: ≥ 70% resolved without a human, 0 wrong rebookings, median turn latency < 1.5 s, CSAT ≥ human baseline.",
+        "NO-GO if any wrong booking change goes unflagged."
+      ],
+      "ask": [
+        "Sandbox access to PNR + inventory APIs, one ops owner, and 4 weeks on MAA cancellations.",
+        "Success metric: share of passengers resolved without a human."
+      ]
+    },
+    {
+      "type": "sources",
+      "kicker": "Appendix",
+      "title": "Sources and assumptions",
+      "sources": [
+        "DGCA monthly data via Business Today (9 Dec 2025): IndiGo operated 59,438 flights in Nov 2025, 951 cancelled.",
+        "Ministry of Civil Aviation, Lok Sabha reply (Feb 2026), via Free Press Journal: IndiGo cancelled 5,689 flights in Dec 2025, ~9.8 lakh passengers hit.",
+        "IndiGo FY2026 results: passenger load factor 84.4%; fleet mostly A320neo / A321neo.",
+        "DGCA CAR Section 3, Series M, Part IV (passenger facilities on cancellation/delay); tiers summarised by Skyscanner India and Business Traveller.",
+        "Bolna pricing (bolna.ai/pricing, docs): $0.06/min flat for preferred models + $0.02/min platform fee.",
+        "Vendor benchmarks (MyOperator, caller.digital, 2026): human voice contact in India ₹60–130."
+      ],
+      "assumptions": [
+        "Estimates: ₹100 per human call, 1.6 passengers per booking, 3-minute AI call at ₹7/min, 20% handed to a human, ₹25 lakh setup.",
+        "₹1 = $0.0117 (≈ ₹85.5 per $). All estimates to be validated in the pilot."
+      ]
+    }
+  ]
+}
