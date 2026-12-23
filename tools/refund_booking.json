@@ -1,0 +1,29 @@
+{
+  "name": "refund_booking",
+  "description": "Raise a full refund. Call ONLY if the passenger declined ALL offered flights AND said yes to a refund. Never call together with rebook_flight.",
+  "pre_call_message": "Understood. I am raising your refund now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+      }
+    },
+    "required": [
+      "pnr"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+    "api_token": "Bearer <SANDBOX_API_KEY>",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

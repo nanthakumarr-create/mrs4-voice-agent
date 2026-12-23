@@ -1,0 +1,33 @@
+{
+  "name": "get_booking",
+  "description": "Use this FIRST, as soon as the passenger has told you their PNR and last name. Verifies the passenger and returns the cancelled flight. Share no booking details until this succeeds. On 404, ask them to spell PNR and last name again; after 2 failures, transfer the call.",
+  "pre_call_message": "Thank you. One moment while I pull up your booking.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Passenger last name as spelled, e.g. Sharma."
+      }
+    },
+    "required": [
+      "pnr",
+      "last_name"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pnr": "%(pnr)s",
+      "last_name": "%(last_name)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+    "api_token": "Bearer <SANDBOX_API_KEY>",
+    "headers": {}
+  }
+}

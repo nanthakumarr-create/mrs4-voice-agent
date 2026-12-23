@@ -1,0 +1,35 @@
+{
+  "name": "rebook_flight",
+  "description": "Rebook the passenger onto ONE option. Call ONLY after the passenger gave a clear yes to that specific option_id (e.g. OPT-1). Never call together with refund_booking. On 409 the option is full: offer the options in 'available' and get a new yes.",
+  "pre_call_message": "Great choice. I am moving you to that flight now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pnr": {
+        "type": "string",
+        "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+      },
+      "option_id": {
+        "type": "string",
+        "description": "Option chosen by the passenger, exactly as returned, e.g. OPT-1."
+      }
+    },
+    "required": [
+      "pnr",
+      "option_id"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "pnr": "%(pnr)s",
+      "option_id": "%(option_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+    "api_token": "Bearer <SANDBOX_API_KEY>",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

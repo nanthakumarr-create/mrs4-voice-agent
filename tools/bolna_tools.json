@@ -1,0 +1,126 @@
+[
+  {
+    "name": "get_booking",
+    "description": "Use this FIRST, as soon as the passenger has told you their PNR and last name. Verifies the passenger and returns the cancelled flight. Share no booking details until this succeeds. On 404, ask them to spell PNR and last name again; after 2 failures, transfer the call.",
+    "pre_call_message": "Thank you. One moment while I pull up your booking.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+        },
+        "last_name": {
+          "type": "string",
+          "description": "Passenger last name as spelled, e.g. Sharma."
+        }
+      },
+      "required": [
+        "pnr",
+        "last_name"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "pnr": "%(pnr)s",
+        "last_name": "%(last_name)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/bookings",
+      "api_token": "Bearer <SANDBOX_API_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "get_alternative_flights",
+    "description": "Use right after get_booking succeeds. Returns alternative flights. Offer only options with seats_left greater than 0, at most 3.",
+    "pre_call_message": "Let me look for other flights for you.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "GET",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/alternatives",
+      "api_token": "Bearer <SANDBOX_API_KEY>",
+      "headers": {}
+    }
+  },
+  {
+    "name": "rebook_flight",
+    "description": "Rebook the passenger onto ONE option. Call ONLY after the passenger gave a clear yes to that specific option_id (e.g. OPT-1). Never call together with refund_booking. On 409 the option is full: offer the options in 'available' and get a new yes.",
+    "pre_call_message": "Great choice. I am moving you to that flight now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+        },
+        "option_id": {
+          "type": "string",
+          "description": "Option chosen by the passenger, exactly as returned, e.g. OPT-1."
+        }
+      },
+      "required": [
+        "pnr",
+        "option_id"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "pnr": "%(pnr)s",
+        "option_id": "%(option_id)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/rebook",
+      "api_token": "Bearer <SANDBOX_API_KEY>",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  },
+  {
+    "name": "refund_booking",
+    "description": "Raise a full refund. Call ONLY if the passenger declined ALL offered flights AND said yes to a refund. Never call together with rebook_flight.",
+    "pre_call_message": "Understood. I am raising your refund now.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "pnr": {
+          "type": "string",
+          "description": "6-character PNR, letters and digits, uppercase, no spaces, e.g. SB7K2P."
+        }
+      },
+      "required": [
+        "pnr"
+      ]
+    },
+    "key": "custom_task",
+    "value": {
+      "method": "POST",
+      "param": {
+        "pnr": "%(pnr)s"
+      },
+      "url": "https://api-production-ace1b4c4.up.railway.app/v1/airline/refund",
+      "api_token": "Bearer <SANDBOX_API_KEY>",
+      "headers": {
+        "Content-Type": "application/json"
+      }
+    }
+  }
+]
