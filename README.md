@@ -41,3 +41,4 @@ Failure line (in the prompt): *"I'm sorry, our system isn't responding right now
 ## Known limits
 - The sandbox has 3 seed bookings only; the write calls change sandbox state.
 - Transfer Call goes to a demo number (the builder's own phone, +91 87XXXXXX20, masked here); no real IndiGo desk.
+- Transfer works only on phone calls. On the browser web call, Bolna cannot forward to a phone number (call log: transfer-failed, unsupported transfer provider freeswitch). Kural still says the transfer line and calls the Transfer Call tool, which shows in Call History.
