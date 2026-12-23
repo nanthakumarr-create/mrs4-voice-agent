@@ -8,7 +8,7 @@
     "section": "Section A (Beta classroom) · Roll no: FILL"
   },
   "placeholders": {
-    "agent_id": "FILL: Bolna agent ID",
+    "agent_id": "701a0a84-359a-4ad4-aac9-cce73869ba82",
     "call_link": "FILL: Bolna web-call link",
     "recording": "FILL: link to the 60-second recording",
     "pass_rate": "FILL",
@@ -253,7 +253,7 @@
           "tone": "bad",
           "body": [
             "Risk: the LLM makes up a seat, fare or policy.",
-            "Guardrail: facts only from API messages, low temperature, off-topic redirect, transfer when unsure."
+            "Guardrail: strict prompt rules + facts only from the API, off-topic redirect, transfer when unsure."
           ]
         },
         {
