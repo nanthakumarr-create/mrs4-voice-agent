@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Kural: IndiGo rebooking voice agent</title>
+<meta name="description" content="Live web call to Kural, a Bolna voice agent that rebooks or refunds passengers of a cancelled IndiGo flight (MRS #4).">
+<style>
+  :root { --ink:#141b3c; --muted:#5b6478; --line:#e3e8f3; --bg:#f6f8fc; --card:#fff; --blue:#2d6cdf; --good:#0e8f7e; --bad:#d94f3d; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#e8ecf8; --muted:#9aa3b8; --line:#2a3150; --bg:#0d1226; --card:#151b34; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:880px; margin:0 auto; padding:32px 16px 96px; }
+  .kicker { color:var(--blue); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; }
+  h1 { font-size:clamp(26px,5vw,38px); line-height:1.15; margin:6px 0 10px; }
+  .lead { color:var(--muted); font-size:17px; margin:0 0 24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .card h2 { font-size:17px; margin:0 0 10px; }
+  .steps { margin:0; padding-left:20px; } .steps li { margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  code { font-family:ui-monospace,Consolas,monospace; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:1px 6px; }
+  .tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:99px; color:#fff; }
+  .t-good { background:var(--good); } .t-blue { background:var(--blue); } .t-bad { background:var(--bad); }
+  .cta { margin:24px 0; padding:18px 20px; border-radius:14px; background:var(--blue); color:#fff; }
+  .cta b { font-size:18px; }
+  .meta { color:var(--muted); font-size:14px; margin-top:28px; }
+  .meta a { color:var(--blue); }
+  .scroll { overflow-x:auto; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">MRS #4 · Voice AI on Bolna</div>
+  <h1>Call Kural, IndiGo's rebooking voice agent</h1>
+  <p class="lead">Kural calls a passenger whose IndiGo (6E) flight was cancelled, verifies the booking, offers up to 3 new flights, then rebooks one <b>or</b> raises a refund. It speaks English and switches to Tamil on request.</p>
+
+  <div class="cta"><b>Start the call:</b> click the <b>"Talk to Kural"</b> button at the bottom right and allow the microphone. Headphones help.</div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>How to test</h2>
+      <ol class="steps">
+        <li>Kural greets you and asks if it's a good time. Say yes.</li>
+        <li>Give a PNR and last name from the table. Spell the PNR, e.g. "S B 7 K 2 P".</li>
+        <li>Pick an option and say a clear "yes", or decline all to get a refund.</li>
+        <li>Try an edge case: wrong last name, "let me talk to a person", or "Tamil-la pesalama?"</li>
+      </ol>
+    </section>
+    <section class="card scroll">
+      <h2>Test bookings (Mesa sandbox)</h2>
+      <table>
+        <tr><th>PNR</th><th>Last name</th><th>Try</th></tr>
+        <tr><td><code>SB7K2P</code></td><td>Sharma</td><td><span class="tag t-good">Rebook</span> 3 options</td></tr>
+        <tr><td><code>SB8M4Q</code></td><td>Gupta</td><td><span class="tag t-blue">Full flight</span> only 6E 225 offered</td></tr>
+        <tr><td><code>SB3D6W</code></td><td>Das</td><td><span class="tag t-bad">Refund</span> decline both</td></tr>
+        <tr><td><code>SB7K2P</code></td><td>Kumar</td><td>Wrong name → spell again → transfer</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <p class="meta">
+    Bolna agent ID: <code>701a0a84-359a-4ad4-aac9-cce73869ba82</code><br>
+    Stack: Bolna · Deepgram nova-3 / Soniox (Tamil) STT · gpt-5.4-mini · ElevenLabs Turbo v2.5 / Cartesia Sonic-3 (Tamil) TTS<br>
+    Code, prompt, tool JSON and test log: <a href="https://github.com/nanthakumarr-create/mrs4-voice-agent">github.com/nanthakumarr-create/mrs4-voice-agent</a><br>
+    The sandbox resets per seed record; a rebook or refund changes that booking's state. Calls are capped at 5 minutes.
+  </p>
+</main>
+
+<!-- Public widget key (pk_): designed for page HTML. It can only start web calls to this account's agents, only from allowed domains, within usage caps. -->
+<bolna-widget
+  agent-id="701a0a84-359a-4ad4-aac9-cce73869ba82"
+  public-key="pk_5da0f67024eaa1d52317242f099af966"
+  variant="pill"
+  heading="Talk to Kural"
+  subheading="IndiGo rebooking · English / தமிழ்">
+</bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.1.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>
