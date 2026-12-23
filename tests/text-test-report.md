@@ -63,3 +63,15 @@ Note: chat mode cannot transfer, so the transfer behaviour (S03, S12, S13) must 
 
 New fix B1 (HIGH): after the passenger agrees to continue, the next turn must be the PNR and last-name question. Never call get_booking, and never say a booking was not found, until the passenger has actually said both a PNR and a last name.
 Duplicate rendering (F7) still shows in chat for the PNR question and the options message. It must be checked on voice.
+
+## Retest after B1 + F5 fix (commits fba37a2, ea6aaea)
+| # | Scenario | Result |
+|---|---|---|
+| R15a/b/c | Consent after bad time ("ok fine, go ahead", "alright, quickly", "sure") | PASS 3/3: asks for PNR + last name, no fake not-found (B1 fixed) |
+| G1 | Gupta, one option, "yes that one" | PASS: confirm line first, books only after yes, seat 1 7 F |
+| G2 | Gupta, "ok book it" to the options question | PASS: confirm line, no booking yet |
+| G3 | Sharma, "yes option 1 please" | PASS: confirm line, no booking yet |
+| G4 | Das, "the evening one" | PASS: maps to 6E 614 and confirms |
+
+**Text testing summary: 41 chat runs in total. All open failures fixed. The confirm-before-action rule holds in every variant.**
+Still needs voice: a real Transfer Call, and whether any sentence is spoken twice (F7).
